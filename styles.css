@@ -1,0 +1,40 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: black;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.heart-image {
+  width: 100px;
+  height: 100px;
+  background-size: cover;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: heartAnimation 2000ms linear infinite;
+}
+@media screen and (max-width: 480px) and (orientation: portrait), (max-width: 1000px) and (orientation: landscape) {
+  .heart-image {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@keyframes heartAnimation {
+  0% {
+    transform: translate(-50%, -50%);
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -1200%);
+    filter: hue-rotate(720deg);
+  }
+}
+
